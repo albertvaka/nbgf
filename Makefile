@@ -123,9 +123,9 @@ define time_end
 endef
 
 define link_time_begin
-	@date +%s%N > $(1).linktime
+	@date +%s%N > $(OBJ_DIR)/$(notdir $(1)).linktime
 endef
 
 define link_time_end
-	@echo "Linked $(1) in $$((($$(date +%s%N)-$$(cat $(1).linktime))/1000000)) ms"
+	@echo "Linked $(1) in $$((($$(date +%s%N)-$$(cat $(OBJ_DIR)/$(notdir $(1)).linktime))/1000000)) ms"
 endef
