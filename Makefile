@@ -62,36 +62,44 @@ ifeq ($(strip $(IMGUI)),1)
 	IMGUIFLAGS=-D_IMGUI
 endif
 
-$(EXEC): $(OBJ) $(ENGINE_OBJ) $(GENERATED_OBJ) $(DEP_OBJ) Makefile
+# Rebuild everything when the build flags change (e.g. make IMGUI=0).
+# The stamp file is only rewritten when its contents differ, so its mtime
+# marks the last flags change. Uses $(shell) instead of $(file) for make 3.81 (macOS).
+FLAGS_FILE = $(OBJ_DIR)/build_flags
+shell_quote = '$(subst ','\'',$(1))'
+BUILD_FLAGS := $(CC) $(CXX) $(CXXFLAGS) $(LDFLAGS)
+$(shell mkdir -p $(OBJ_DIR); printf '%s\n' $(call shell_quote,$(BUILD_FLAGS)) | cmp -s - $(FLAGS_FILE) || printf '%s\n' $(call shell_quote,$(BUILD_FLAGS)) > $(FLAGS_FILE))
+
+$(EXEC): $(OBJ) $(ENGINE_OBJ) $(GENERATED_OBJ) $(DEP_OBJ) Makefile $(FLAGS_FILE)
 	$(call link_time_begin,$@)
 	$(CXX) $(OBJ) $(GENERATED_OBJ) $(ENGINE_OBJ) $(DEP_OBJ) $(LDFLAGS) -o $(OUT_FILE)
 	$(call link_time_end,$@)
 
-$(OBJ_DIR)/engine/%.cpp.o: engine/%.cpp engine/*.h src/assets.h src/scene_entrypoint.h src/window_conf.h Makefile
+$(OBJ_DIR)/engine/%.cpp.o: engine/%.cpp engine/*.h src/assets.h src/scene_entrypoint.h src/window_conf.h Makefile $(FLAGS_FILE)
 	@mkdir -p $(OBJ_DIR)/engine
 	$(call time_begin,$@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 	$(call time_end,$@)
 
-$(OBJ_DIR)/generated/%.cpp.o: generated/%.cpp generated/%.h engine/*.h Makefile
+$(OBJ_DIR)/generated/%.cpp.o: generated/%.cpp generated/%.h engine/*.h Makefile $(FLAGS_FILE)
 	@mkdir -p $(OBJ_DIR)/generated
 	$(call time_begin,$@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 	$(call time_end,$@)
 
-$(OBJ_DIR)/%.cpp.o: src/%.cpp engine/*.h $(wildcard generated/*.h) src/*.h Makefile
+$(OBJ_DIR)/%.cpp.o: src/%.cpp engine/*.h $(wildcard generated/*.h) src/*.h Makefile $(FLAGS_FILE)
 	@mkdir -p $(OBJ_DIR)
 	$(call time_begin,$@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 	$(call time_end,$@)
 
-$(OBJ_DIR)/vendor/%.c.o: vendor/%.c $(shell find vendor/ -name '*.h' -o -name '*.inl') Makefile
+$(OBJ_DIR)/vendor/%.c.o: vendor/%.c $(shell find vendor/ -name '*.h' -o -name '*.inl') Makefile $(FLAGS_FILE)
 	@mkdir -p $(shell dirname $@)
 	$(call time_begin,$@)
 	$(CC) $(CFLAGS) -c $< -o $@
 	$(call time_end,$@)
 
-$(OBJ_DIR)/vendor/%.cpp.o: vendor/%.cpp $(shell find vendor/ -name '*.h' -o -name '*.inl') Makefile
+$(OBJ_DIR)/vendor/%.cpp.o: vendor/%.cpp $(shell find vendor/ -name '*.h' -o -name '*.inl') Makefile $(FLAGS_FILE)
 	@mkdir -p $(shell dirname $@)
 	$(call time_begin,$@)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
