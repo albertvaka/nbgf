@@ -4,7 +4,7 @@
 
 namespace Window
 {
-	const char constexpr* WINDOW_TITLE = "Gaem";
+	const char constexpr* WINDOW_TITLE = "Adventskranz";
 
 	// Resolution in virtual pixels (gets scaled preserving aspect ratio)
 	constexpr int GAME_HEIGHT = 800;

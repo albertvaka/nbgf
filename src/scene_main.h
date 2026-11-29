@@ -1,17 +1,30 @@
 #pragma once
 
+#include <vector>
 #include "scene.h"
-#include "partsys.h"
 #include "text.h"
-#include "player.h"
+#include "wreath.h"
+#include "candle.h"
 
 struct SceneMain : Scene {
 
-	Player player;
-	PartSys alienPartSys;
-	int currentLevel = 1;
-	int deadAliens = 0;
-	Text deadAliensText;
+	Wreath wreath;
+	Candle candles[4]; // in lighting order
+	Smoke smoke;
+
+	struct Flake { vec pos; float r, speed, phase; };
+	std::vector<Flake> flakes;
+	std::vector<vec> stars;
+
+	Text title;
+	Text subtitle;
+	Text hint;
+
+	int adventToday = 0;     // how many candles should be lit today
+	int daysToChristmasEve = 0;
+	float time = 0.f;
+	float hintAlpha = 1.f;
+	vec lastMouse;
 
 	SceneMain();
 
@@ -20,7 +33,10 @@ struct SceneMain : Scene {
 	void Update(float dt) override;
 	void Draw() override;
 
-	void SpawnAliens();
+	void ComputeDate();
+	void SetupCandles(int numLit);
+	void UpdateTexts();
 
-
+	void DrawRoom() const;
+	void DrawWindow() const;
 };
