@@ -186,7 +186,8 @@ namespace Window
 
 #ifdef GROW_TO_FILL_SCREEN
                     // Adjust GAME_WIDTH to maintain aspect ratio with the window
-                    GAME_WIDTH = width / GetViewportScale();
+                    // (can't use GetViewportScale() here: the viewport still has the old height)
+                    GAME_WIDTH = std::max(1.f, width * GAME_HEIGHT / float(height));
 
                     // Set viewport to fill the entire window
                     GPU_Rect rect;
