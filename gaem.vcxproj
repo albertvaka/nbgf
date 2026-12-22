@@ -165,7 +165,9 @@
     <ClCompile Include="vendor\SDL_gpu\src\SDL_gpu_renderer.c" />
     <ClCompile Include="vendor\SDL_gpu\src\SDL_gpu_shapes.c" />
     <ClCompile Include="vendor\stb_image\stb_image.c" />
-    <ClCompile Include="vendor\box2d\src\*.c" />
+    <ClCompile Include="vendor\box2d\src\*.c">
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <CustomBuild Include="asset_src\tiled.tmx">
