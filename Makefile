@@ -51,6 +51,11 @@ else
 	PLATFORM_LDFLAGS=$(OS_LDFLAGS) $(shell sdl2-config --libs) $(shell pkg-config --libs glew)
 endif
 
+ifdef EMSCRIPTEN
+# Box2D uses SSE2 intrinsics, which Emscripten translates to WASM SIMD (same flags as Box2D's own CMakeLists.txt)
+$(OBJ_DIR)/vendor/box2d/%.o: CFLAGS += -msimd128 -msse2
+endif
+
 ifeq ($(strip $(PROFILE)),1)
 	PROFILEFLAGS=-pg
 endif
