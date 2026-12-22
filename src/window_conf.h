@@ -1,10 +1,10 @@
 #pragma once
 
-//#define GROW_TO_FILL_SCREEN
+#define GROW_TO_FILL_SCREEN
 
 namespace Window
 {
-	const char constexpr* WINDOW_TITLE = "Gaem";
+	const char constexpr* WINDOW_TITLE = "Caga Tió";
 
 	// Resolution in virtual pixels (gets scaled preserving aspect ratio)
 	constexpr int GAME_HEIGHT = 800;

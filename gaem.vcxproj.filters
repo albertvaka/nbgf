@@ -204,22 +204,25 @@
     <ClInclude Include="src\window_conf.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\alien.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\anim_lib.h">
-      <Filter>src</Filter>
-    </ClInclude>
     <ClInclude Include="src\assets.h">
       <Filter>src</Filter>
     </ClInclude>
-    <ClInclude Include="src\bullet.h">
+    <ClInclude Include="src\batch.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\draw_text.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\fx.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\tio.h">
+      <Filter>src</Filter>
+    </ClInclude>
+    <ClInclude Include="src\toy.h">
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\input_conf.h">
-      <Filter>src</Filter>
-    </ClInclude>
-    <ClInclude Include="src\player.h">
       <Filter>src</Filter>
     </ClInclude>
     <ClInclude Include="src\scene_entrypoint.h">
@@ -362,10 +365,13 @@
     <ClCompile Include="src\assets.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\input_conf.cpp">
+    <ClCompile Include="src\tio.cpp">
       <Filter>src</Filter>
     </ClCompile>
-    <ClCompile Include="src\player.cpp">
+    <ClCompile Include="src\toy.cpp">
+      <Filter>src</Filter>
+    </ClCompile>
+    <ClCompile Include="src\input_conf.cpp">
       <Filter>src</Filter>
     </ClCompile>
     <ClCompile Include="src\scene_main.cpp">

@@ -1,9 +1,9 @@
 <!doctype HTML>
 <html lang="en-us">
   <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <meta charset="utf-8">
-    <title>Gaem</title>
+    <title>Caga Tió</title>
     <style>
       html {
           width: 100%;
@@ -21,16 +21,30 @@
           padding: 0;
           overflow: hidden;
       }
+      html, body {
+          background: #1a0f1e;
+          height: 100dvh;
+          overscroll-behavior: none;
+          touch-action: none;
+          -webkit-user-select: none;
+          user-select: none;
+          -webkit-tap-highlight-color: transparent;
+      }
       #canvas {
+          outline: none;
+          touch-action: none;
           -webkit-flex: 1;
           flex: 1;
           width: 100%;
           min-height: 0;
       }
       #status {
-          background-color: hsl(60,20%,90%);
+          position: fixed;
+          top: 45%;
+          width: 100%;
+          color: #ffd678;
           text-align: center;
-          height: 0;
+          pointer-events: none;
       }
     </style>
   </head>
@@ -41,6 +55,9 @@
 
     <script type='text/javascript'>
       let canvas = document.getElementById('canvas');
+      // Size the backbuffer before the engine starts, since it reads it on init
+      canvas.width = Math.round(canvas.clientWidth * devicePixelRatio);
+      canvas.height = Math.round(canvas.clientHeight * devicePixelRatio);
       let gl = canvas.getContext("webgl2", {
          alpha: false, // See: https://webglfundamentals.org/webgl/lessons/webgl-and-alpha.html
       });
@@ -56,6 +73,11 @@
               return function(text) { element.textContent = text; };
           })(),
       };
+      // Don't keep singing from inside a pocket
+      document.addEventListener('visibilitychange', () => {
+        const audio = Module.SDL2 && Module.SDL2.audioContext;
+        if (audio) document.hidden ? audio.suspend() : audio.resume();
+      });
       if ('wakeLock' in navigator) {
         let wakeLock = null;
         async function requestWakeLock() {
