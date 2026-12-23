@@ -97,6 +97,7 @@
     <ClInclude Include="src\goomba.h" />
     <ClInclude Include="src\health.h" />
     <ClInclude Include="src\healthup.h" />
+    <ClInclude Include="src\hexapod_boss.h" />
     <ClInclude Include="src\input_conf.h" />
     <ClInclude Include="src\player.h" />
     <ClInclude Include="src\lava.h" />
@@ -186,6 +187,7 @@
     <ClCompile Include="src\goomba.cpp" />
     <ClCompile Include="src\health.cpp" />
     <ClCompile Include="src\healthup.cpp" />
+    <ClCompile Include="src\hexapod_boss.cpp" />
     <ClCompile Include="src\input_conf.cpp" />
     <ClCompile Include="src\player.cpp" />
     <ClCompile Include="src\lava.cpp" />

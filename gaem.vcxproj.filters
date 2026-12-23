@@ -184,6 +184,9 @@
     <ClInclude Include="src\goomba.h">
       <Filter>src\entities\enemies</Filter>
     </ClInclude>
+    <ClInclude Include="src\hexapod_boss.h">
+      <Filter>src\entities\enemies</Filter>
+    </ClInclude>
     <ClInclude Include="src\common_bullet.h">
       <Filter>src\entities\bullets</Filter>
     </ClInclude>
@@ -514,6 +517,9 @@
       <Filter>src\entities\enemies</Filter>
     </ClCompile>
     <ClCompile Include="src\goomba.cpp">
+      <Filter>src\entities\enemies</Filter>
+    </ClCompile>
+    <ClCompile Include="src\hexapod_boss.cpp">
       <Filter>src\entities\enemies</Filter>
     </ClCompile>
     <ClCompile Include="src\bullet.cpp">
